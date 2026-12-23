@@ -5,6 +5,8 @@
 > **概念測試專案**
 > 本專案目前用於驗證操作方式，功能和資料格式仍可能變動。現階段暫時把 SO-STYLE 資料庫（45 款規格與圖塊模型）包在 `.yak` 裡，安裝後就能直接使用。未來會改以資料庫方式管理圖塊元件，並支援自訂。
 
+![Rhino 9 中的 SO-STYLE 固定面板、選取物件旁的浮動控制，以及 2D 水電圖示](assets/rhino-panel-preview.png)
+
 ## 安裝與使用
 
 1. 從 [GitHub Releases](https://github.com/ZionW/so-style-rhino/releases) 下載 `-any.yak` 套件。Windows 和 macOS 使用同一個檔案，適用於 Rhino 9 SR2 或更新版本。
