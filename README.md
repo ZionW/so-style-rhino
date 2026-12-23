@@ -7,6 +7,8 @@
 
 ![Rhino 9 中的 SO-STYLE 固定面板、選取物件旁的浮動控制，以及 2D 水電圖示](assets/rhino-panel-preview.png)
 
+![操作示範：生成面板，用浮動視窗調整高度、類型、顏色、方向和 2D 水電圖示，再複製出另一個面板分開設定](assets/rhino-panel-demo.gif)
+
 ## 安裝與使用
 
 1. 從 [GitHub Releases](https://github.com/ZionW/so-style-rhino/releases) 下載 `-any.yak` 套件。Windows 和 macOS 使用同一個檔案，適用於 Rhino 9 SR2 或更新版本。
