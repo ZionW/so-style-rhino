@@ -195,6 +195,12 @@ internal static class Library
         foreach (var id in file.Objects.Select(o => o.Id).Where(id => !keepObjects.Contains(id)).ToArray())
             file.Objects.Delete(id);
 
+        // Rhino imports empty group records too. The library only supplies block definitions.
+        foreach (var obj in file.Objects)
+            obj.Attributes.RemoveFromAllGroups();
+        foreach (var group in file.AllGroups.ToArray())
+            file.AllGroups.Delete(group);
+
         var layers = file.AllLayers.ToDictionary(l => l.Id);
         var keepLayers = new HashSet<Guid>();
         var keepMaterials = new HashSet<int>();

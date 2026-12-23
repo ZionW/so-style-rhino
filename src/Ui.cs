@@ -29,12 +29,23 @@ internal static class Ui
         : Text("直式", "Portrait", "縦向き", "세로");
 
     internal static string OrientationLabel => Text("方向", "Orientation", "向き", "방향");
+    internal static string[] Orientations => [Orientation(false), Orientation(true),
+        Text("正面朝上", "Face up", "表面を上向き", "정면 위로"),
+        Text("正面朝上 90°", "Face up 90°", "表面を上向き 90°", "정면 위로 90°")];
     internal static string HeightLabel => Text("高度", "Height", "高さ", "높이");
+    internal static string CustomHeight => Text("自訂高度 (cm)", "Custom height (cm)", "高さを入力 (cm)", "높이 직접 입력 (cm)");
+    internal static string ApplyHeight => Text("套用", "Apply", "適用", "적용");
+    internal static string InvalidHeight => Text("請輸入有效的高度（cm）", "Enter a valid height in centimeters",
+        "有効な高さを入力してください（cm）", "유효한 높이를 입력하세요 (cm)");
 
     internal static string BasisLabel => Text("高度基準", "Height from", "高さの基準", "높이 기준");
     internal static string[] Bases => [Text("面板中心", "Panel center", "パネル中心", "패널 중심"), Text("面板底端", "Panel bottom", "パネル下端", "패널 하단")];
     internal static string SymbolLabel => Text("水電圖示", "Plan symbol", "配線記号", "배선 기호");
     internal static string[] Symbols => PlanSymbols.Kinds.Select(Value).Prepend(Text("無", "None", "なし", "없음")).ToArray();
+    internal static string ShowSymbolHeight => Text("在水電圖示顯示高度", "Show height on plan symbols",
+        "配線記号に高さを表示", "배선 기호에 높이 표시");
+    internal static string RememberInsert => Text("記住上次生成設定", "Remember last insertion settings",
+        "前回の配置設定を記憶", "마지막 배치 설정 기억");
 
     internal static string Height(double mm) => $"{mm / 10:0.##} cm";
 
@@ -64,7 +75,8 @@ internal static class Ui
         ["霧黑", "Matte black", "マットブラック", "무광 블랙"],
         ["霧灰", "Matte gray", "マットグレー", "무광 그레이"],
         ["霧白", "Matte white", "マットホワイト", "무광 화이트"],
-        ["專用迴路", "Dedicated circuit", "専用回路", "전용 회로"],
+        ["110V專迴", "110V dedicated circuit", "110V専用回路", "110V 전용 회로"],
+        ["220V專迴", "220V dedicated circuit", "220V専用回路", "220V 전용 회로"],
         ["單開", "1 switch", "1連スイッチ", "1구 스위치"],
         ["雙開", "2 switches", "2連スイッチ", "2구 스위치"],
         ["三開", "3 switches", "3連スイッチ", "3구 스위치"],

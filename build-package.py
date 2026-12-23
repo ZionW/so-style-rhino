@@ -13,7 +13,7 @@ WIN_RHINO = Path(os.environ.get("ProgramFiles", r"C:\Program Files")) / "Rhino 9
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--platform", choices=("mac", "win", "any"), default="mac")
+    parser.add_argument("--platform", choices=("mac", "win", "any"), default="any")
     parser.add_argument("--rhino-system", type=Path, help="Folder containing RhinoCommon.dll")
     parser.add_argument("--yak", type=Path, help="Yak CLI executable")
     args = parser.parse_args()

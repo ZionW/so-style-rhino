@@ -5,7 +5,7 @@
     <Title>SO-STYLE Panel Controls</Title>
     <Description>Switch, recolor, rotate and extend SO-STYLE panel blocks in Rhino.</Description>
     <Company>ZionW</Company>
-    <Version>1.1.1</Version>
+    <Version>1.1.8</Version>
     <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>

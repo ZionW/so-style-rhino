@@ -1,3 +1,4 @@
+using System.Text.Json;
 using Eto.Drawing;
 using Eto.Forms;
 using Rhino;
@@ -18,12 +19,11 @@ public sealed class SoStyleInsertPanelCommand : Rhino.Commands.Command
         {
             var catalog = new PanelCatalog(doc);
             catalog.Reload();
-            var variant = GetVariant(doc, catalog, out var horizontal, out var height, out var symbol);
-            if (!variant.HasValue)
+            if (GetVariant(doc, catalog) is not { } selection)
                 return Result.Cancel;
 
             using var get = new GetPoint();
-            get.SetCommandPrompt(PanelInsertion.FromBottom
+            get.SetCommandPrompt(selection.FromBottom
                 ? Ui.Text("指定新面板的底端中點", "Pick the middle of the bottom edge",
                     "新しいパネルの下端中央を指定", "새 패널의 하단 중앙 지정")
                 : Ui.Text("指定新面板的安裝中心", "Pick the mounting center",
@@ -33,12 +33,22 @@ public sealed class SoStyleInsertPanelCommand : Rhino.Commands.Command
                 return get.CommandResult();
 
             var point = get.Point();
-            if (height is { } mm)
+            if (selection.Height is { } mm)
                 point.Z = mm * RhinoMath.UnitScale(UnitSystem.Millimeters, doc.ModelUnitSystem);
             var xAxis = doc.Views.ActiveView?.ActiveViewport.ConstructionPlane().XAxis ?? Vector3d.XAxis;
-            var id = PanelInsertion.Insert(doc, catalog, variant.Value, horizontal, point, xAxis);
-            if (symbol >= 0 && doc.Objects.FindId(id) is Rhino.DocObjects.InstanceObject panel)
-                PlanSymbols.Set(doc, panel, symbol);
+            var id = PanelInsertion.Insert(doc, catalog, selection.Variant, selection.Orientation, point, xAxis, selection.FromBottom);
+            try
+            {
+                if (selection.Symbol >= 0 && doc.Objects.FindId(id) is Rhino.DocObjects.InstanceObject panel)
+                    PlanSymbols.Set(doc, panel, selection.Symbol);
+            }
+            catch
+            {
+                doc.Objects.Delete(id, true);
+                throw;
+            }
+            PanelInsertion.FromBottom = selection.FromBottom;
+            PanelInsertion.Remember(selection);
             doc.Objects.UnselectAll();
             doc.Objects.Select(id);
             doc.Views.Redraw();
@@ -51,22 +61,24 @@ public sealed class SoStyleInsertPanelCommand : Rhino.Commands.Command
         }
     }
 
-    private static PanelCatalog.Variant? GetVariant(RhinoDoc doc, PanelCatalog catalog, out bool horizontal, out double? height, out int symbol)
+    private static InsertionOptions? GetVariant(RhinoDoc doc, PanelCatalog catalog)
     {
         if (catalog.Items.Count == 0)
             throw new InvalidOperationException(Ui.Text("資料庫沒有可用的物件", "The library has no usable items",
                 "ライブラリに使用できる項目がありません", "라이브러리에 사용할 수 있는 항목이 없습니다"));
 
-        var initial = doc.Objects.GetSelectedObjects(false, false).Select(catalog.Identify)
-            .FirstOrDefault(m => m.HasValue)?.Variant;
-        var item = initial?.Item ?? catalog.Items[0];
+        var remembered = PanelInsertion.LastUsed();
+        var item = catalog.Items.FirstOrDefault(candidate => candidate.Id == remembered?.ItemId) ?? catalog.Items[0];
+        var preferred = item.Id == remembered?.ItemId
+            ? item.Variants.FirstOrDefault(variant => variant.Id == remembered.VariantId)?.Values
+            : null;
         var options = new List<DropDown>();
         var values = new List<string[]>();
         var fields = new Eto.Forms.Panel();
-        var orientation = new DropDown { DataStore = new[] { Ui.Orientation(false), Ui.Orientation(true) }, SelectedIndex = 0 };
+        var orientation = new DropDown { DataStore = Ui.Orientations, SelectedIndex = (int)PanelOrientation.Portrait };
         var elevation = new DropDown();
-        var basis = new DropDown { DataStore = Ui.Bases, SelectedIndex = PanelInsertion.FromBottom ? 1 : 0 };
-        var plan = new DropDown { DataStore = Ui.Symbols, SelectedIndex = 0 };
+        var basis = new DropDown { DataStore = Ui.Bases, SelectedIndex = remembered?.FromBottom == false ? 0 : 1 };
+        var plan = new DropDown { DataStore = Ui.Symbols, SelectedIndex = PlanSymbols.KindIndex(remembered?.Symbol) + 1 };
         double[] heights = [];
         var refilling = false;
 
@@ -79,7 +91,7 @@ public sealed class SoStyleInsertPanelCommand : Rhino.Commands.Command
             refilling = true;
             for (var i = from; i < options.Count; i++)
             {
-                var keep = preferred?[i] ?? (options[i].SelectedIndex >= 0 ? values[i][options[i].SelectedIndex] : null);
+                var keep = (preferred is not null && i < preferred.Length ? preferred[i] : null) ?? (options[i].SelectedIndex >= 0 ? values[i][options[i].SelectedIndex] : null);
                 values[i] = Matching(i).Select(v => v.Values[i]).Distinct().ToArray();
                 options[i].DataStore = values[i].Select(Ui.Value).ToArray();
                 options[i].SelectedIndex = Math.Max(0, Array.IndexOf(values[i], keep));
@@ -107,9 +119,10 @@ public sealed class SoStyleInsertPanelCommand : Rhino.Commands.Command
             }
             if (item.Placement.Rotate)
                 rows.AddRow(new Label { Text = Ui.OrientationLabel }, orientation);
-            heights = Ui.Heights(item.Placement.StepMm);
+            var height = remembered is null ? PanelInsertion.DefaultHeightMm : remembered.Height;
+            heights = Ui.Heights(item.Placement.StepMm, height);
             elevation.DataStore = heights.Select(Ui.Height).Prepend(Ui.Text("依點選位置", "At picked point", "指定した点", "지정한 점")).ToArray();
-            elevation.SelectedIndex = 0;
+            elevation.SelectedIndex = height.HasValue ? Array.IndexOf(heights, height.Value) + 1 : 0;
             rows.AddRow(new Label { Text = Ui.HeightLabel }, elevation);
             rows.AddRow(new Label { Text = Ui.BasisLabel }, basis);
             rows.AddRow(new Label { Text = Ui.SymbolLabel }, plan);
@@ -146,21 +159,25 @@ public sealed class SoStyleInsertPanelCommand : Rhino.Commands.Command
             layout.AddRow(picker);
         }
         // A custom style stored in an old model has no library entry to preselect; Refill falls back to the first value.
-        ShowItem(initial?.Spec.Values);
+        ShowItem(preferred);
         layout.AddRow(fields);
         layout.AddSpace();
         layout.AddSeparateRow(null, cancel, insert);
         dialog.Content = layout;
 
-        var accepted = dialog.ShowModal(RhinoEtoApp.MainWindowForDocument(doc));
-        if (accepted)
-            PanelInsertion.FromBottom = basis.SelectedIndex == 1;
-        symbol = plan.SelectedIndex - 1;
-        horizontal = item.Placement.Rotate && orientation.SelectedIndex == 1;
-        height = elevation.SelectedIndex > 0 ? heights[elevation.SelectedIndex - 1] : null;
-        return accepted ? new PanelCatalog.Variant(item, Matching(options.Count).First()) : null;
+        if (!dialog.ShowModal(RhinoEtoApp.MainWindowForDocument(doc)))
+            return null;
+
+        return new InsertionOptions(
+            new PanelCatalog.Variant(item, Matching(options.Count).First()),
+            item.Placement.Rotate ? (PanelOrientation)orientation.SelectedIndex : PanelOrientation.Portrait,
+            elevation.SelectedIndex > 0 ? heights[elevation.SelectedIndex - 1] : null,
+            basis.SelectedIndex == 1, plan.SelectedIndex - 1);
     }
 }
+
+internal readonly record struct InsertionOptions(PanelCatalog.Variant Variant, PanelOrientation Orientation,
+    double? Height, bool FromBottom, int Symbol);
 
 internal static class PanelInsertion
 {
@@ -169,7 +186,7 @@ internal static class PanelInsertion
     /// <summary>Whether heights are measured from the panel's bottom edge instead of its center.</summary>
     internal static bool FromBottom
     {
-        get => SoStylePlugin.Instance!.Settings.GetBool(BasisKey, false);
+        get => SoStylePlugin.Instance!.Settings.GetBool(BasisKey, true);
         set
         {
             if (value == FromBottom)
@@ -179,6 +196,49 @@ internal static class PanelInsertion
         }
     }
 
+    internal const double DefaultHeightMm = 300;
+    private const string RememberKey = "RememberInsertion";
+    private const string LastKey = "LastInsertion";
+
+    internal sealed record SavedInsertion(string ItemId, string VariantId,
+        double? Height, bool FromBottom, string? Symbol);
+
+    internal static bool RememberLast
+    {
+        get => SoStylePlugin.Instance!.Settings.GetBool(RememberKey, true);
+        set
+        {
+            SoStylePlugin.Instance!.Settings.SetBool(RememberKey, value);
+            SoStylePlugin.Instance.SaveSettings();
+        }
+    }
+
+    internal static SavedInsertion? LastUsed()
+    {
+        if (!RememberLast)
+            return null;
+        try
+        {
+            var json = SoStylePlugin.Instance!.Settings.GetString(LastKey, "");
+            return json.Length > 0 ? JsonSerializer.Deserialize<SavedInsertion>(json) : null;
+        }
+        catch (JsonException)
+        {
+            return null;
+        }
+    }
+
+    internal static void Remember(InsertionOptions selection)
+    {
+        if (!RememberLast)
+            return;
+        var symbol = selection.Symbol >= 0 ? PlanSymbols.Kinds[selection.Symbol] : null;
+        var saved = new SavedInsertion(selection.Variant.Item.Id, selection.Variant.Spec.Id,
+            selection.Height, selection.FromBottom, symbol);
+        SoStylePlugin.Instance!.Settings.SetString(LastKey, JsonSerializer.Serialize(saved));
+        SoStylePlugin.Instance.SaveSettings();
+    }
+
     internal static double Bottom(Rhino.DocObjects.RhinoObject panel) =>
         Rhino.DocObjects.RhinoObject.GetTightBoundingBox([panel], out var bounds) ? bounds.Min.Z
             : throw new InvalidOperationException(Ui.Text("無法取得面板尺寸", "Could not determine the panel size",
@@ -186,25 +246,34 @@ internal static class PanelInsertion
 
     /// <param name="point">The mounting center, or the middle of the bottom edge when heights are measured from there.</param>
     internal static Guid Insert(RhinoDoc doc, PanelCatalog catalog, PanelCatalog.Variant variant,
-        bool horizontal, Point3d point, Vector3d right)
+        PanelOrientation orientation, Point3d point, Vector3d right, bool fromBottom)
     {
         var definition = catalog.DefinitionFor(variant);
         var scale = catalog.ScaleFor(variant, definition) ?? 1;
-        right.Z = 0;
-        if (!right.Unitize())
-            right = Vector3d.XAxis;
-        var source = new Plane(Point3d.Origin, Vector3d.XAxis, Vector3d.ZAxis);
-        var destination = new Plane(point, right, Vector3d.ZAxis);
-        var rotate = horizontal ? Transform.Rotation(Math.PI / 2, -Vector3d.YAxis, Point3d.Origin) : Transform.Identity;
-        var placement = Transform.PlaneToPlane(source, destination) * rotate * Transform.Scale(Point3d.Origin, scale);
+        var placement = PanelPose.Place(point, right, orientation) * Transform.Scale(Point3d.Origin, scale);
         var attributes = doc.CreateDefaultAttributes();
         attributes.Name = variant.Item.Name;
+        if (orientation == PanelOrientation.FaceUp90)
+            attributes.SetUserString(PanelPose.FaceUp90Key, "1");
         var id = doc.Objects.AddInstanceObject(definition.Index, placement, attributes);
         if (id == Guid.Empty)
             throw new InvalidOperationException(Ui.Text("無法放置面板", "Could not place the panel",
                 "パネルを配置できません", "패널을 배치할 수 없습니다"));
-        if (FromBottom && doc.Objects.FindId(id) is { } added)
-            id = doc.Objects.Transform(id, Transform.Translation(0, 0, point.Z - Bottom(added)), true);
+        if (fromBottom && doc.Objects.FindId(id) is { } added)
+        {
+            var offset = point.Z - Bottom(added);
+            if (Math.Abs(offset) > RhinoMath.ZeroTolerance)
+            {
+                var moved = doc.Objects.Transform(id, Transform.Translation(0, 0, offset), true);
+                if (moved == Guid.Empty)
+                {
+                    doc.Objects.Delete(id, true);
+                    throw new InvalidOperationException(Ui.Text("無法設定面板高度", "Could not set the panel height",
+                        "パネルの高さを設定できません", "패널 높이를 설정할 수 없습니다"));
+                }
+                id = moved;
+            }
+        }
         return id;
     }
 }

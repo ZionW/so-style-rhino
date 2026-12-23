@@ -1,3 +1,4 @@
+using System.Globalization;
 using Eto.Drawing;
 using Eto.Forms;
 using Rhino;
@@ -17,6 +18,8 @@ internal sealed class PanelFields : Eto.Forms.Panel
     private readonly List<DropDown> _options = new();
     private DropDown _orientation = new();
     private DropDown _height = new();
+    private TextBox? _customHeight;
+    private Button? _applyHeight;
     private DropDown _basis = new();
     private DropDown _symbol = new();
     private double[] _heights = [];
@@ -73,6 +76,7 @@ internal sealed class PanelFields : Eto.Forms.Panel
             RhinoDoc.InstanceDefinitionTableEvent += BlocksChanged;
             Rhino.Commands.Command.EndCommand += CommandEnded;
             RhinoApp.Idle += ObjectChanged;
+            PlanSymbols.Synchronized += SymbolsSynchronized;
             _watching = true;
         }
         RefreshCatalog();
@@ -86,6 +90,7 @@ internal sealed class PanelFields : Eto.Forms.Panel
         RhinoDoc.InstanceDefinitionTableEvent -= BlocksChanged;
         Rhino.Commands.Command.EndCommand -= CommandEnded;
         RhinoApp.Idle -= ObjectChanged;
+        PlanSymbols.Synchronized -= SymbolsSynchronized;
         _watching = false;
     }
 
@@ -100,6 +105,12 @@ internal sealed class PanelFields : Eto.Forms.Panel
     private void ObjectChanged(object? sender, EventArgs args)
     {
         if (_doc is not null && (_shownEdit != _edits || (_doc.Objects.FindId(_objectId)?.RuntimeSerialNumber ?? 0) != _shownSerial))
+            Refresh();
+    }
+
+    private void SymbolsSynchronized(RhinoDoc doc)
+    {
+        if (doc.RuntimeSerialNumber == _doc?.RuntimeSerialNumber)
             Refresh();
     }
 
@@ -133,10 +144,27 @@ internal sealed class PanelFields : Eto.Forms.Panel
             var option = i;
             _options.Add(AddField(rows, Ui.Value(item.Options[i]), index => SetOption(option, index)));
         }
-        _orientation = AddField(rows, Ui.OrientationLabel, index => Orient(index == 1));
+        _orientation = AddField(rows, Ui.OrientationLabel, index => Orient((PanelOrientation)index));
         _height = AddField(rows, Ui.HeightLabel, index => MoveTo(_heights[index]));
         if (!_compact)
+        {
+            _customHeight = new TextBox();
+            _applyHeight = new Button { Text = Ui.ApplyHeight };
+            _applyHeight.Click += (_, _) => ApplyCustomHeight();
+            _customHeight.KeyDown += (_, args) =>
+            {
+                if (args.Key == Keys.Enter)
+                {
+                    args.Handled = true;
+                    ApplyCustomHeight();
+                }
+            };
+            var input = new TableLayout { Spacing = new Size(4, 0) };
+            input.Rows.Add(new TableRow(new TableCell(_customHeight, true), _applyHeight));
+            rows.Rows.Add(new TableRow(new Label
+                { Text = Ui.CustomHeight, VerticalAlignment = VerticalAlignment.Center }, new TableCell(input, true)));
             _basis = AddField(rows, Ui.BasisLabel, index => PanelInsertion.FromBottom = index == 1);
+        }
         _symbol = AddField(rows, Ui.SymbolLabel, index => PlanSymbols.Set(_doc!, Current().Object, index - 1));
         _fields.Content = rows;
     }
@@ -152,7 +180,7 @@ internal sealed class PanelFields : Eto.Forms.Panel
 
     internal void HandleKey(object? sender, KeyEventArgs args)
     {
-        if (args.Handled || Target() is null)
+        if (args.Handled || _customHeight?.HasFocus == true || Target() is null)
             return;
         Action? action = args.KeyData switch
         {
@@ -206,6 +234,12 @@ internal sealed class PanelFields : Eto.Forms.Panel
     /// <summary>The first selected library object.</summary>
     internal InstanceObject? Selected()
     {
+        var anchor = SelectedAnchor();
+        return anchor is not null && _doc is not null ? PlanSymbols.RelatedPanel(_doc, anchor) ?? anchor : null;
+    }
+
+    internal InstanceObject? SelectedAnchor()
+    {
         if (_doc is null || _catalog is null)
             return null;
         if (_blocksChanged)
@@ -214,7 +248,8 @@ internal sealed class PanelFields : Eto.Forms.Panel
             _catalog.Index();
         }
         return _doc.Objects.GetSelectedObjects(false, false)
-            .OfType<InstanceObject>().FirstOrDefault(o => _catalog.Identify(o).HasValue);
+            .OfType<InstanceObject>().FirstOrDefault(o => _catalog.Identify(o).HasValue ||
+                _catalog.Identify(PlanSymbols.RelatedPanel(_doc, o)).HasValue);
     }
 
     private InstanceObject? Target()
@@ -263,17 +298,21 @@ internal sealed class PanelFields : Eto.Forms.Panel
         var obj = Target();
         _shownSerial = obj?.RuntimeSerialNumber ?? 0;
         _shownEdit = _edits;
-        DropDown[] fields = [.. _options, _orientation, _height, _basis, _symbol];
         var match = _catalog?.Identify(obj);
         ShowItem(match?.Variant.Item ?? (_layoutKey.Length == 0 ? _catalog?.Items.FirstOrDefault() : null));
+        DropDown[] fields = [.. _options, _orientation, _height, _basis, _symbol];
         foreach (var field in fields)
             field.Enabled = match.HasValue;
+        if (_customHeight is not null && _applyHeight is not null)
+            _customHeight.Enabled = _applyHeight.Enabled = match.HasValue;
         ShowStatus("");
         if (match is not { } found)
         {
             _name.Text = Ui.Text("選取 SO-STYLE 面板", "Select an SO-STYLE panel",
                 "SO-STYLE パネルを選択", "SO-STYLE 패널 선택");
             _name.ToolTip = null;
+            if (_customHeight is not null)
+                _customHeight.Text = "";
             foreach (var field in fields)
                 field.SelectedIndex = -1;
             return;
@@ -293,10 +332,15 @@ internal sealed class PanelFields : Eto.Forms.Panel
             var choices = _catalog!.ValuesOf(item, i);
             Fill(_options[i], choices.Select(Ui.Value), Array.IndexOf(choices, spec.Values[i]));
         }
-        var (up, wallUp, _) = PanelAxes(found.Placement);
         _orientation.Enabled = item.Placement.Rotate;
-        Fill(_orientation, [Ui.Orientation(false), Ui.Orientation(true)], Math.Abs(up * wallUp) < Math.Sqrt(0.5) ? 1 : 0);
+        Fill(_orientation, Ui.Orientations, (int)PanelPose.Of(found.Placement, obj.Attributes.GetUserString(PanelPose.FaceUp90Key) == "1"));
         var height = HeightMm(obj, found);
+        if (_customHeight is not null)
+        {
+            var value = (height / 10).ToString("0.####", CultureInfo.CurrentCulture);
+            if (_customHeight.Text != value)
+                _customHeight.Text = value;
+        }
         _heights = Ui.Heights(item.Placement.StepMm, height);
         Fill(_height, _heights.Select(Ui.Height), Array.IndexOf(_heights, height));
         Fill(_basis, Ui.Bases, PanelInsertion.FromBottom ? 1 : 0);
@@ -386,8 +430,19 @@ internal sealed class PanelFields : Eto.Forms.Panel
     }
 
     private double HeightMm(InstanceObject obj, PanelCatalog.Match match) =>
-        (PanelInsertion.FromBottom ? PanelInsertion.Bottom(obj) : match.Placement.M23) *
+        ((PanelInsertion.FromBottom ? PanelInsertion.Bottom(obj) : match.Placement.M23) - PlanSymbols.ReferenceZ(_doc!, obj.Id)) *
         RhinoMath.UnitScale(_doc!.ModelUnitSystem, UnitSystem.Millimeters);
+
+    private void ApplyCustomHeight()
+    {
+        if (!double.TryParse(_customHeight?.Text, NumberStyles.Float, CultureInfo.CurrentCulture, out var centimeters) ||
+            !double.IsFinite(centimeters * 10))
+        {
+            ShowStatus(Ui.InvalidHeight);
+            return;
+        }
+        Run(() => MoveTo(centimeters * 10));
+    }
 
     /// <summary>With heights measured from the bottom, a panel of another size or orientation stays on its bottom edge.</summary>
     private void KeepBottom(double heightMm)
@@ -406,7 +461,12 @@ internal sealed class PanelFields : Eto.Forms.Panel
     private void MoveTo(double heightMm)
     {
         var (obj, match) = Current();
-        var offset = (heightMm - HeightMm(obj, match)) * RhinoMath.UnitScale(UnitSystem.Millimeters, _doc!.ModelUnitSystem);
+        var delta = heightMm - HeightMm(obj, match);
+        if (Math.Abs(delta) < 0.001)
+            return;
+        var offset = delta * RhinoMath.UnitScale(UnitSystem.Millimeters, _doc!.ModelUnitSystem);
+        if (!double.IsFinite(offset))
+            throw new InvalidOperationException(Ui.InvalidHeight);
         TransformObject(obj, Transform.Translation(0, 0, offset));
         var viewport = _doc.Views.ActiveView?.ActiveViewport;
         if (viewport is not null && !viewport.IsVisible(Current().Object.InsertionPoint))
@@ -418,19 +478,22 @@ internal sealed class PanelFields : Eto.Forms.Panel
         }
     }
 
-    private void Orient(bool horizontal)
+    private void Orient(PanelOrientation orientation)
     {
         var (obj, match) = Current();
-        var (up, wallUp, normal) = PanelAxes(match.Placement);
-        var target = horizontal ? Vector3d.CrossProduct(normal, wallUp) : wallUp;
-        var angle = Math.Atan2(normal * Vector3d.CrossProduct(up, target), up * target);
-        if (Math.Abs(angle) > 1e-9)
-        {
-            var pivot = new Point3d(match.Placement.M03, match.Placement.M13, match.Placement.M23);
-            var bottom = HeightMm(obj, match);
-            TransformObject(obj, Transform.Rotation(angle, normal, pivot));
-            KeepBottom(bottom);
-        }
+        var wasFaceUp90 = obj.Attributes.GetUserString(PanelPose.FaceUp90Key) == "1";
+        if (PanelPose.Of(match.Placement, wasFaceUp90) == orientation)
+            return;
+
+        var bottom = HeightMm(obj, match);
+        TransformObject(obj, PanelPose.Reorient(match.Placement, orientation, wasFaceUp90));
+        var attributes = _doc!.Objects.FindId(_objectId).Attributes.Duplicate();
+        if (orientation == PanelOrientation.FaceUp90)
+            attributes.SetUserString(PanelPose.FaceUp90Key, "1");
+        else
+            attributes.DeleteUserString(PanelPose.FaceUp90Key);
+        _doc.Objects.ModifyAttributes(_objectId, attributes, true);
+        KeepBottom(bottom);
     }
 
     private void TransformObject(InstanceObject obj, Transform transform)
@@ -447,20 +510,6 @@ internal sealed class PanelFields : Eto.Forms.Panel
         _objectId = newId;
         if (selected)
             _doc!.Objects.Select(newId);
-    }
-
-    private static (Vector3d Up, Vector3d WallUp, Vector3d Normal) PanelAxes(Transform t)
-    {
-        var right = new Vector3d(t.M00, t.M10, t.M20);
-        var up = new Vector3d(t.M02, t.M12, t.M22);
-        var normal = Vector3d.CrossProduct(right, up);
-        if (!up.Unitize() || !normal.Unitize())
-            throw new InvalidOperationException(Ui.Text("面板的放置平面無效", "Invalid mounting plane",
-                "取り付け平面が無効です", "설치 평면이 유효하지 않습니다"));
-        var reference = Math.Abs(normal.Z) > 0.999999 ? Vector3d.YAxis : Vector3d.ZAxis;
-        var wallUp = reference - normal * (reference * normal);
-        wallUp.Unitize();
-        return (up, wallUp, normal);
     }
 
 }

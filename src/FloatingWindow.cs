@@ -79,7 +79,7 @@ internal static class FloatingWindow
                         return;
                     Create(doc);
                 }
-                obj = _fields!.Selected();
+                obj = _fields!.SelectedAnchor();
                 _objectId = obj?.Id ?? Guid.Empty;
             }
             if (obj is null || _objectId == Guid.Empty || Position(doc, obj) is not { } location)
