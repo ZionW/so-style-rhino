@@ -1,0 +1,71 @@
+{
+  "schema": 1,
+  "id": "switch.so-style",
+  "name": "SO-STYLE",
+  "category": "開關插座",
+  "model": "SO-STYLE-Sample.3dm",
+  "options": [
+    "類型",
+    "顏色"
+  ],
+  "placement": {
+    "rotate": true,
+    "step_mm": 300
+  },
+  "ifc": {
+    "class": "IfcSwitchingDevice",
+    "predefined_type": "TOGGLESWITCH",
+    "properties": {
+      "Pset_ManufacturerTypeInformation": {
+        "Manufacturer": "Panasonic"
+      }
+    }
+  },
+  "variants": [
+    {"id": "1-switch-black", "values": ["單開", "霧黑"], "block": "開關插座_國際牌SO-STYLE_單開_霧黑_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSSF57959 + WNSF6103（色碼 B）"},
+    {"id": "2-switch-black", "values": ["雙開", "霧黑"], "block": "開關插座_國際牌SO-STYLE_雙開_霧黑_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSSF57595 + WNSF6103（色碼 B）"},
+    {"id": "3-switch-black", "values": ["三開", "霧黑"], "block": "開關插座_國際牌SO-STYLE_三開_霧黑_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSF5052 ×3 + WNSF6103（色碼 B）"},
+    {"id": "4-switch-black", "values": ["四開", "霧黑"], "block": "開關插座_國際牌SO-STYLE_四開_霧黑_116x120mm_3D", "size_mm": [116, 7.7, 120], "model_no": "WNSF5052 ×4 + WNSF6104（色碼 B）"},
+    {"id": "5-switch-black", "values": ["五開", "霧黑"], "block": "開關插座_國際牌SO-STYLE_五開_霧黑_116x120mm_3D", "size_mm": [116, 7.7, 120], "model_no": "WNSF5052 ×5 + WNSF6105（色碼 B）"},
+    {"id": "6-switch-black", "values": ["六開", "霧黑"], "block": "開關插座_國際牌SO-STYLE_六開_霧黑_116x120mm_3D", "size_mm": [116, 7.7, 120], "model_no": "WNSF5052 ×6 + WNSF6106（色碼 B）"},
+    {"id": "switch-outlet-black", "values": ["一開一插", "霧黑"], "block": "開關插座_國際牌SO-STYLE_一開一插_霧黑_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSF5052 + WNF1101 + WNSF6102（色碼 B）"},
+    {"id": "outlet-black", "values": ["接地單插", "霧黑"], "block": "開關插座_國際牌SO-STYLE_接地單插_霧黑_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF1101 + WNSF6101（色碼 B）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "outlet-cat6-black", "values": ["接地單插+資訊Cat6", "霧黑"], "block": "開關插座_國際牌SO-STYLE_接地單插+資訊Cat6_霧黑_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF1101 + NRF3170 + WNSF6102（色碼 B）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "outlet-tv-black", "values": ["接地單插+電視中繼", "霧黑"], "block": "開關插座_國際牌SO-STYLE_接地單插+電視中繼_霧黑_70x120mm_3D", "size_mm": [70, 9.5, 120], "model_no": "WNF1101 + WCSF47619 + WNSF6102（色碼 B）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "cat6-tv-black", "values": ["資訊Cat6+電視中繼", "霧黑"], "block": "開關插座_國際牌SO-STYLE_資訊Cat6+電視中繼_霧黑_70x120mm_3D", "size_mm": [70, 9.5, 120], "model_no": "WCSF47619 + NRF3170 + WNSF6102（色碼 B）", "ifc": {"class": "IfcOutlet", "predefined_type": "COMMUNICATIONSOUTLET"}},
+    {"id": "phone-cat6-black", "values": ["電話+資訊Cat6", "霧黑"], "block": "開關插座_國際牌SO-STYLE_電話+資訊Cat6_霧黑_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF2164 + NRF3170 + WNSF6102（色碼 B）", "ifc": {"class": "IfcOutlet", "predefined_type": "COMMUNICATIONSOUTLET"}},
+    {"id": "phone-cat6-tv-black", "values": ["電話+資訊Cat6+電視中繼", "霧黑"], "block": "開關插座_國際牌SO-STYLE_電話+資訊Cat6+電視中繼_霧黑_70x120mm_3D", "size_mm": [70, 9.5, 120], "model_no": "WNF2164 + NRF3170 + WCSF47619 + WNSF6103（色碼 B）", "ifc": {"class": "IfcOutlet", "predefined_type": "COMMUNICATIONSOUTLET"}},
+    {"id": "usb-outlet-black", "values": ["USB+TypeC+接地單插", "霧黑"], "block": "開關插座_國際牌SO-STYLE_USB+TypeC+接地單插_霧黑_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF1564 + WNSF6103（色碼 B）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "usb72w-outlet-black", "values": ["72W-USB+TypeC+接地單插", "霧黑"], "block": "開關插座_國際牌SO-STYLE_72W-USB+TypeC+接地單插_霧黑_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF42577 + WNSF6103（色碼 B）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "1-switch-gray", "values": ["單開", "霧灰"], "block": "開關插座_國際牌SO-STYLE_單開_霧灰_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSSF57959 + WNSF6103（色碼 H）"},
+    {"id": "2-switch-gray", "values": ["雙開", "霧灰"], "block": "開關插座_國際牌SO-STYLE_雙開_霧灰_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSSF57595 + WNSF6103（色碼 H）"},
+    {"id": "3-switch-gray", "values": ["三開", "霧灰"], "block": "開關插座_國際牌SO-STYLE_三開_霧灰_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSF5052 ×3 + WNSF6103（色碼 H）"},
+    {"id": "4-switch-gray", "values": ["四開", "霧灰"], "block": "開關插座_國際牌SO-STYLE_四開_霧灰_116x120mm_3D", "size_mm": [116, 7.7, 120], "model_no": "WNSF5052 ×4 + WNSF6104（色碼 H）"},
+    {"id": "5-switch-gray", "values": ["五開", "霧灰"], "block": "開關插座_國際牌SO-STYLE_五開_霧灰_116x120mm_3D", "size_mm": [116, 7.7, 120], "model_no": "WNSF5052 ×5 + WNSF6105（色碼 H）"},
+    {"id": "6-switch-gray", "values": ["六開", "霧灰"], "block": "開關插座_國際牌SO-STYLE_六開_霧灰_116x120mm_3D", "size_mm": [116, 7.7, 120], "model_no": "WNSF5052 ×6 + WNSF6106（色碼 H）"},
+    {"id": "switch-outlet-gray", "values": ["一開一插", "霧灰"], "block": "開關插座_國際牌SO-STYLE_一開一插_霧灰_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSF5052 + WNF1101 + WNSF6102（色碼 H）"},
+    {"id": "outlet-gray", "values": ["接地單插", "霧灰"], "block": "開關插座_國際牌SO-STYLE_接地單插_霧灰_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF1101 + WNSF6101（色碼 H）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "outlet-cat6-gray", "values": ["接地單插+資訊Cat6", "霧灰"], "block": "開關插座_國際牌SO-STYLE_接地單插+資訊Cat6_霧灰_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF1101 + NRF3170 + WNSF6102（色碼 H）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "outlet-tv-gray", "values": ["接地單插+電視中繼", "霧灰"], "block": "開關插座_國際牌SO-STYLE_接地單插+電視中繼_霧灰_70x120mm_3D", "size_mm": [70, 9.5, 120], "model_no": "WNF1101 + WCSF47619 + WNSF6102（色碼 H）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "cat6-tv-gray", "values": ["資訊Cat6+電視中繼", "霧灰"], "block": "開關插座_國際牌SO-STYLE_資訊Cat6+電視中繼_霧灰_70x120mm_3D", "size_mm": [70, 9.5, 120], "model_no": "WCSF47619 + NRF3170 + WNSF6102（色碼 H）", "ifc": {"class": "IfcOutlet", "predefined_type": "COMMUNICATIONSOUTLET"}},
+    {"id": "phone-cat6-gray", "values": ["電話+資訊Cat6", "霧灰"], "block": "開關插座_國際牌SO-STYLE_電話+資訊Cat6_霧灰_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF2164 + NRF3170 + WNSF6102（色碼 H）", "ifc": {"class": "IfcOutlet", "predefined_type": "COMMUNICATIONSOUTLET"}},
+    {"id": "phone-cat6-tv-gray", "values": ["電話+資訊Cat6+電視中繼", "霧灰"], "block": "開關插座_國際牌SO-STYLE_電話+資訊Cat6+電視中繼_霧灰_70x120mm_3D", "size_mm": [70, 9.5, 120], "model_no": "WNF2164 + NRF3170 + WCSF47619 + WNSF6103（色碼 H）", "ifc": {"class": "IfcOutlet", "predefined_type": "COMMUNICATIONSOUTLET"}},
+    {"id": "usb-outlet-gray", "values": ["USB+TypeC+接地單插", "霧灰"], "block": "開關插座_國際牌SO-STYLE_USB+TypeC+接地單插_霧灰_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF1564 + WNSF6103（色碼 H）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "usb72w-outlet-gray", "values": ["72W-USB+TypeC+接地單插", "霧灰"], "block": "開關插座_國際牌SO-STYLE_72W-USB+TypeC+接地單插_霧灰_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF42577 + WNSF6103（色碼 H）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "1-switch-white", "values": ["單開", "霧白"], "block": "開關插座_國際牌SO-STYLE_單開_霧白_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSSF57959 + WNSF6103（色碼 W）"},
+    {"id": "2-switch-white", "values": ["雙開", "霧白"], "block": "開關插座_國際牌SO-STYLE_雙開_霧白_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSSF57595 + WNSF6103（色碼 W）"},
+    {"id": "3-switch-white", "values": ["三開", "霧白"], "block": "開關插座_國際牌SO-STYLE_三開_霧白_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSF5052 ×3 + WNSF6103（色碼 W）"},
+    {"id": "4-switch-white", "values": ["四開", "霧白"], "block": "開關插座_國際牌SO-STYLE_四開_霧白_116x120mm_3D", "size_mm": [116, 7.7, 120], "model_no": "WNSF5052 ×4 + WNSF6104（色碼 W）"},
+    {"id": "5-switch-white", "values": ["五開", "霧白"], "block": "開關插座_國際牌SO-STYLE_五開_霧白_116x120mm_3D", "size_mm": [116, 7.7, 120], "model_no": "WNSF5052 ×5 + WNSF6105（色碼 W）"},
+    {"id": "6-switch-white", "values": ["六開", "霧白"], "block": "開關插座_國際牌SO-STYLE_六開_霧白_116x120mm_3D", "size_mm": [116, 7.7, 120], "model_no": "WNSF5052 ×6 + WNSF6106（色碼 W）"},
+    {"id": "switch-outlet-white", "values": ["一開一插", "霧白"], "block": "開關插座_國際牌SO-STYLE_一開一插_霧白_70x120mm_3D", "size_mm": [70, 7.7, 120], "model_no": "WNSF5052 + WNF1101 + WNSF6102（色碼 W）"},
+    {"id": "outlet-white", "values": ["接地單插", "霧白"], "block": "開關插座_國際牌SO-STYLE_接地單插_霧白_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF1101 + WNSF6101（色碼 W）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "outlet-cat6-white", "values": ["接地單插+資訊Cat6", "霧白"], "block": "開關插座_國際牌SO-STYLE_接地單插+資訊Cat6_霧白_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF1101 + NRF3170 + WNSF6102（色碼 W）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "outlet-tv-white", "values": ["接地單插+電視中繼", "霧白"], "block": "開關插座_國際牌SO-STYLE_接地單插+電視中繼_霧白_70x120mm_3D", "size_mm": [70, 9.5, 120], "model_no": "WNF1101 + WCSF47619 + WNSF6102（色碼 W）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "cat6-tv-white", "values": ["資訊Cat6+電視中繼", "霧白"], "block": "開關插座_國際牌SO-STYLE_資訊Cat6+電視中繼_霧白_70x120mm_3D", "size_mm": [70, 9.5, 120], "model_no": "WCSF47619 + NRF3170 + WNSF6102（色碼 W）", "ifc": {"class": "IfcOutlet", "predefined_type": "COMMUNICATIONSOUTLET"}},
+    {"id": "phone-cat6-white", "values": ["電話+資訊Cat6", "霧白"], "block": "開關插座_國際牌SO-STYLE_電話+資訊Cat6_霧白_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF2164 + NRF3170 + WNSF6102（色碼 W）", "ifc": {"class": "IfcOutlet", "predefined_type": "COMMUNICATIONSOUTLET"}},
+    {"id": "phone-cat6-tv-white", "values": ["電話+資訊Cat6+電視中繼", "霧白"], "block": "開關插座_國際牌SO-STYLE_電話+資訊Cat6+電視中繼_霧白_70x120mm_3D", "size_mm": [70, 9.5, 120], "model_no": "WNF2164 + NRF3170 + WCSF47619 + WNSF6103（色碼 W）", "ifc": {"class": "IfcOutlet", "predefined_type": "COMMUNICATIONSOUTLET"}},
+    {"id": "usb-outlet-white", "values": ["USB+TypeC+接地單插", "霧白"], "block": "開關插座_國際牌SO-STYLE_USB+TypeC+接地單插_霧白_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF1564 + WNSF6103（色碼 W）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}},
+    {"id": "usb72w-outlet-white", "values": ["72W-USB+TypeC+接地單插", "霧白"], "block": "開關插座_國際牌SO-STYLE_72W-USB+TypeC+接地單插_霧白_70x120mm_3D", "size_mm": [70, 6.8, 120], "model_no": "WNF42577 + WNSF6103（色碼 W）", "ifc": {"class": "IfcOutlet", "predefined_type": "POWEROUTLET"}}
+  ]
+}

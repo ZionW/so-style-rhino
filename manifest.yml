@@ -1,8 +1,8 @@
 name: so-style-rhino
-version: 1.0.0
+version: 1.1.0
 authors:
   - ZionW
-description: SO-STYLE panel controls with color and variant switching, portrait and landscape mounting, 30 cm adjustments, and a per-model block catalog.
+description: Concept test. Places and edits SO-STYLE switch and outlet blocks from a bundled 45-variant library, with a local custom library and IFC4 export.
 url: https://github.com/ZionW/so-style-rhino
 keywords:
   - blocks

@@ -33,7 +33,7 @@ def main():
             "so-style-rhino.rhp": ROOT / "src/bin/Release/net10.0/so-style-rhino.dll",
             "so-style-rhino.rui": ROOT / "assets/SOStyleRhino.rui",
             "SO-STYLE-Sample.3dm": ROOT / "assets/SO-STYLE-Sample.3dm",
-            "PanelControls.py": ROOT / "src/PanelControls.py",
+            "item.json": ROOT / "assets/item.json",
             "manifest.yml": ROOT / "manifest.yml",
         }
         for name, source in files.items():

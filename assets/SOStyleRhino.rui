@@ -7,11 +7,15 @@
       <text>
         <locale_1033>SO-STYLE</locale_1033>
         <locale_1028>SO-STYLE</locale_1028>
+        <locale_1041>SO-STYLE</locale_1041>
+        <locale_1042>SO-STYLE</locale_1042>
       </text>
       <tool_bar_group_item guid="9b8535d6-988f-57a5-9a9a-fa1b5f091337" major_version="1" minor_version="1">
         <text>
           <locale_1033>SO-STYLE</locale_1033>
           <locale_1028>SO-STYLE</locale_1028>
+          <locale_1041>SO-STYLE</locale_1041>
+          <locale_1042>SO-STYLE</locale_1042>
         </text>
         <tool_bar_id>3681e657-12ba-5f10-ba78-704822c65650</tool_bar_id>
       </tool_bar_group_item>
@@ -22,11 +26,15 @@
       <text>
         <locale_1033>SO-STYLE</locale_1033>
         <locale_1028>SO-STYLE</locale_1028>
+        <locale_1041>SO-STYLE</locale_1041>
+        <locale_1042>SO-STYLE</locale_1042>
       </text>
       <tool_bar_item guid="e85d7906-c85f-5ff5-af6b-10876d82e85d">
         <text>
           <locale_1033>SO-STYLE Panels</locale_1033>
           <locale_1028>SO-STYLE 面板控制</locale_1028>
+          <locale_1041>SO-STYLE パネル</locale_1041>
+          <locale_1042>SO-STYLE 패널</locale_1042>
         </text>
         <left_macro_id>d787975d-45d8-527c-9778-3d97b050ab5a</left_macro_id>
       </tool_bar_item>
@@ -37,18 +45,26 @@
       <text>
         <locale_1033>SO-STYLE Panels</locale_1033>
         <locale_1028>SO-STYLE 面板控制</locale_1028>
+        <locale_1041>SO-STYLE パネル</locale_1041>
+        <locale_1042>SO-STYLE 패널</locale_1042>
       </text>
       <button_text>
         <locale_1033>SO-STYLE Panels</locale_1033>
         <locale_1028>SO-STYLE 面板控制</locale_1028>
+        <locale_1041>SO-STYLE パネル</locale_1041>
+        <locale_1042>SO-STYLE 패널</locale_1042>
       </button_text>
       <menu_text>
         <locale_1033>SO-STYLE Panels</locale_1033>
         <locale_1028>SO-STYLE 面板控制</locale_1028>
+        <locale_1041>SO-STYLE パネル</locale_1041>
+        <locale_1042>SO-STYLE 패널</locale_1042>
       </menu_text>
       <tooltip>
         <locale_1033>Choose, rotate or raise/lower an SO-STYLE panel</locale_1033>
         <locale_1028>切換 SO-STYLE 面板款式、直橫方向與高度</locale_1028>
+        <locale_1041>SO-STYLE パネルの操作を開く</locale_1041>
+        <locale_1042>SO-STYLE 패널 컨트롤 열기</locale_1042>
       </tooltip>
       <script>! _SOStyleControl</script>
     </macro_item>
