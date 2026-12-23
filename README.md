@@ -12,17 +12,17 @@
 3. 輸入 `SOStyleOpenSample` 開啟附帶的範例，另存副本後編輯。也可以開啟已含 SO-STYLE 圖塊的 Rhino 模型。
 4. 點 SO-STYLE 工具列按鈕，或輸入 `SOStyleControl`，開啟 Rhino 的 **SO-STYLE** 面板頁籤。可把它停駐在「圖層」等原生面板旁。在 Rhino 選取圖塊後，面板會顯示它的名稱，並可用下拉選單更改類型、顏色、方向、高度、高度基準和水電圖示。SO-STYLE 頁籤內的控制項有焦點時，左右方向鍵切換類型，上下方向鍵升降。
 
-選取物件時，作圖區中的物件旁也會出現同樣內容的浮動視窗，取消選取後消失。用 SO-STYLE 頁籤的「在物件旁顯示浮動視窗」開關，Rhino 會記住設定。執行指令時浮動視窗會暫時隱藏。
+選取物件時，作圖區中的物件旁也會出現浮動視窗，放類型、顏色、方向、高度和水電圖示等常用選項，取消選取後消失。用 SO-STYLE 頁籤的「在物件旁顯示浮動視窗」開關，Rhino 會記住設定。執行指令時浮動視窗會暫時隱藏。
 
 若未看到工具列，輸入 `ShowToolbar` 並選擇 SO-STYLE，也可以繼續使用 `SOStyleControl` 指令。
 
 ```sh
-"/Applications/Rhino 9.app/Contents/Resources/bin/yak" install ./so-style-rhino-1.1.0-rh9_2-mac.yak
+"/Applications/Rhino 9.app/Contents/Resources/bin/yak" install ./so-style-rhino-1.1.1-rh9_2-mac.yak
 ```
 
 ### 高度基準
 
-「高度基準」可選「面板中心」或「面板底端」，高度是該位置的世界 Z 值。切換基準只改變讀數，不會移動面板。這個設定適用於所有面板，Rhino 會記住。選「面板底端」時，更改類型或直橫方向會維持底端高度。
+「高度基準」可選「面板中心」或「面板底端」，高度是該位置的世界 Z 值。切換基準只改變讀數，不會移動面板。這個設定適用於所有面板，只放在 SO-STYLE 頁籤和生成面板的對話框，Rhino 會記住。選「面板底端」時，更改類型或直橫方向會維持底端高度。
 
 ### 2D 水電圖示
 

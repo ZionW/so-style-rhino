@@ -10,6 +10,7 @@ namespace SOStyleRhino;
 /// <summary>The selected object's name and dropdowns, shared by the docked panel and the floating window.</summary>
 internal sealed class PanelFields : Eto.Forms.Panel
 {
+    private readonly bool _compact;
     private readonly Label _name = new() { Wrap = WrapMode.Word, Font = SystemFonts.Bold() };
     private readonly Label _status = new() { Wrap = WrapMode.Word };
     private readonly Eto.Forms.Panel _fields = new();
@@ -30,8 +31,10 @@ internal sealed class PanelFields : Eto.Forms.Panel
     private bool _watching;
     private bool _blocksChanged;
 
-    internal PanelFields()
+    /// <param name="compact">Leaves out the settings that apply to every panel, for the floating window.</param>
+    internal PanelFields(bool compact = false)
     {
+        _compact = compact;
         Content = new StackLayout
         {
             HorizontalContentAlignment = HorizontalAlignment.Stretch,
@@ -132,7 +135,8 @@ internal sealed class PanelFields : Eto.Forms.Panel
         }
         _orientation = AddField(rows, Ui.OrientationLabel, index => Orient(index == 1));
         _height = AddField(rows, Ui.HeightLabel, index => MoveTo(_heights[index]));
-        _basis = AddField(rows, Ui.BasisLabel, index => PanelInsertion.FromBottom = index == 1);
+        if (!_compact)
+            _basis = AddField(rows, Ui.BasisLabel, index => PanelInsertion.FromBottom = index == 1);
         _symbol = AddField(rows, Ui.SymbolLabel, index => PlanSymbols.Set(_doc!, Current().Object, index - 1));
         _fields.Content = rows;
     }

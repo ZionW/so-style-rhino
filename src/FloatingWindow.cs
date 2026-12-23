@@ -102,7 +102,7 @@ internal static class FloatingWindow
 
     private static void Create(RhinoDoc doc)
     {
-        _fields = new PanelFields { Width = 230 };
+        _fields = new PanelFields(compact: true) { Width = 230 };
         _fields.Attach(doc.RuntimeSerialNumber);
         _fields.Watch();
         var surface = new Drawable { Padding = new Padding(Fade), Content = _fields };
