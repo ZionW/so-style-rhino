@@ -2,7 +2,7 @@ using Rhino.Geometry;
 
 namespace SOStyleRhino;
 
-internal enum PanelOrientation { Portrait, Landscape, FaceUp, FaceUp90 }
+internal enum PanelOrientation { Portrait, Landscape, FaceUp90, LegacyFaceUp }
 
 internal static class PanelPose
 {
@@ -13,7 +13,7 @@ internal static class PanelPose
         var (right, up) = Axes(placement);
         var normal = Vector3d.CrossProduct(right, up);
         if (normal.Z > 0.999999)
-            return faceUp90 ? PanelOrientation.FaceUp90 : PanelOrientation.FaceUp;
+            return faceUp90 ? PanelOrientation.FaceUp90 : PanelOrientation.LegacyFaceUp;
         return Math.Abs(up.Z) < Math.Sqrt(0.5) ? PanelOrientation.Landscape : PanelOrientation.Portrait;
     }
 
@@ -50,9 +50,8 @@ internal static class PanelPose
             horizontalRight.Unitize();
 
         var planUp = Vector3d.CrossProduct(Vector3d.ZAxis, horizontalRight);
-        if (orientation is PanelOrientation.FaceUp or PanelOrientation.FaceUp90)
-            return orientation == PanelOrientation.FaceUp90
-                ? new Plane(point, planUp, -horizontalRight) : new Plane(point, horizontalRight, planUp);
+        if (orientation == PanelOrientation.FaceUp90)
+            return new Plane(point, planUp, -horizontalRight);
 
         var wallUp = Vector3d.CrossProduct(normal, horizontalRight);
         return orientation == PanelOrientation.Landscape

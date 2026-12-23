@@ -1,5 +1,5 @@
 name: so-style-rhino
-version: 1.1.8
+version: 1.1.9
 authors:
   - ZionW
 description: Concept test. Places and edits SO-STYLE switch and outlet blocks from a bundled 45-variant library, with a local custom library and IFC4 export.

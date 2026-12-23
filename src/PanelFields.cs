@@ -333,7 +333,8 @@ internal sealed class PanelFields : Eto.Forms.Panel
             Fill(_options[i], choices.Select(Ui.Value), Array.IndexOf(choices, spec.Values[i]));
         }
         _orientation.Enabled = item.Placement.Rotate;
-        Fill(_orientation, Ui.Orientations, (int)PanelPose.Of(found.Placement, obj.Attributes.GetUserString(PanelPose.FaceUp90Key) == "1"));
+        var orientation = PanelPose.Of(found.Placement, obj.Attributes.GetUserString(PanelPose.FaceUp90Key) == "1");
+        Fill(_orientation, Ui.Orientations, orientation == PanelOrientation.LegacyFaceUp ? -1 : (int)orientation);
         var height = HeightMm(obj, found);
         if (_customHeight is not null)
         {
@@ -494,6 +495,9 @@ internal sealed class PanelFields : Eto.Forms.Panel
             attributes.DeleteUserString(PanelPose.FaceUp90Key);
         _doc.Objects.ModifyAttributes(_objectId, attributes, true);
         KeepBottom(bottom);
+        if ((orientation == PanelOrientation.FaceUp90 || wasFaceUp90) &&
+            _doc.Objects.FindId(_objectId) is InstanceObject oriented)
+            PlanSymbols.KeepPosition(_doc, oriented);
     }
 
     private void TransformObject(InstanceObject obj, Transform transform)

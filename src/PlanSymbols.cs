@@ -206,6 +206,12 @@ internal static class PlanSymbols
 
     internal static double ReferenceZ(RhinoDoc doc, Guid panel) => Find(doc, panel)?.InsertionPoint.Z ?? 0;
 
+    internal static void KeepPosition(RhinoDoc doc, InstanceObject panel)
+    {
+        if (Find(doc, panel.Id) is { } symbol)
+            Relink(doc, symbol.Id, panel.Id, Frame.Of(doc, panel.InstanceXform), Frame.Of(doc, symbol.InstanceXform));
+    }
+
     internal static InstanceObject? RelatedPanel(RhinoDoc doc, InstanceObject symbol) =>
         PanelOf(symbol) is var id && id != Guid.Empty ? doc.Objects.FindId(id) as InstanceObject : null;
 

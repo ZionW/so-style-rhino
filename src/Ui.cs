@@ -30,7 +30,6 @@ internal static class Ui
 
     internal static string OrientationLabel => Text("方向", "Orientation", "向き", "방향");
     internal static string[] Orientations => [Orientation(false), Orientation(true),
-        Text("正面朝上", "Face up", "表面を上向き", "정면 위로"),
         Text("正面朝上 90°", "Face up 90°", "表面を上向き 90°", "정면 위로 90°")];
     internal static string HeightLabel => Text("高度", "Height", "高さ", "높이");
     internal static string CustomHeight => Text("自訂高度 (cm)", "Custom height (cm)", "高さを入力 (cm)", "높이 직접 입력 (cm)");
