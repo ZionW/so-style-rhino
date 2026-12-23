@@ -1,0 +1,11 @@
+name: so-style-rhino
+version: 1.0.0
+authors:
+  - ZionW
+description: SO-STYLE panel controls with color and variant switching, portrait and landscape mounting, 30 cm adjustments, and a per-model block catalog.
+url: https://github.com/ZionW/so-style-rhino
+keywords:
+  - blocks
+  - lighting
+  - interior-design
+  - toolbar

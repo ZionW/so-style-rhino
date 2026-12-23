@@ -1,0 +1,68 @@
+<?xml version='1.0' encoding='utf-8'?>
+<RhinoUI major_ver="4" minor_ver="0" guid="6ccd294a-790b-51b4-b4f8-81fcfd3f32ce" localize="False" default_language_id="1033" dpi_scale="100" plug_in_guid="a27c8d99-4d7b-4e02-9699-3e3f7234bd24">
+  <extend_rhino_menus />
+  <menus />
+  <tool_bar_groups>
+    <tool_bar_group guid="8f86f000-27e1-5389-96d2-bd1697f0b689" hide_single_tab="True" single_file="False" point_floating="240,180" active_tool_bar_group="3681e657-12ba-5f10-ba78-704822c65650">
+      <text>
+        <locale_1033>SO-STYLE</locale_1033>
+        <locale_1028>SO-STYLE</locale_1028>
+      </text>
+      <tool_bar_group_item guid="9b8535d6-988f-57a5-9a9a-fa1b5f091337" major_version="1" minor_version="1">
+        <text>
+          <locale_1033>SO-STYLE</locale_1033>
+          <locale_1028>SO-STYLE</locale_1028>
+        </text>
+        <tool_bar_id>3681e657-12ba-5f10-ba78-704822c65650</tool_bar_id>
+      </tool_bar_group_item>
+    </tool_bar_group>
+  </tool_bar_groups>
+  <tool_bars>
+    <tool_bar guid="3681e657-12ba-5f10-ba78-704822c65650" bitmap_id="c6dc0706-0134-50df-a0d2-f66927492572" item_display_style="bitmap">
+      <text>
+        <locale_1033>SO-STYLE</locale_1033>
+        <locale_1028>SO-STYLE</locale_1028>
+      </text>
+      <tool_bar_item guid="e85d7906-c85f-5ff5-af6b-10876d82e85d">
+        <text>
+          <locale_1033>SO-STYLE Panels</locale_1033>
+          <locale_1028>SO-STYLE 面板控制</locale_1028>
+        </text>
+        <left_macro_id>d787975d-45d8-527c-9778-3d97b050ab5a</left_macro_id>
+      </tool_bar_item>
+    </tool_bar>
+  </tool_bars>
+  <macros>
+    <macro_item guid="d787975d-45d8-527c-9778-3d97b050ab5a" bitmap_id="c6dc0706-0134-50df-a0d2-f66927492572">
+      <text>
+        <locale_1033>SO-STYLE Panels</locale_1033>
+        <locale_1028>SO-STYLE 面板控制</locale_1028>
+      </text>
+      <button_text>
+        <locale_1033>SO-STYLE Panels</locale_1033>
+        <locale_1028>SO-STYLE 面板控制</locale_1028>
+      </button_text>
+      <menu_text>
+        <locale_1033>SO-STYLE Panels</locale_1033>
+        <locale_1028>SO-STYLE 面板控制</locale_1028>
+      </menu_text>
+      <tooltip>
+        <locale_1033>Choose, rotate or raise/lower an SO-STYLE panel</locale_1033>
+        <locale_1028>切換 SO-STYLE 面板款式、直橫方向與高度</locale_1028>
+      </tooltip>
+      <script>! _SOStyleControl</script>
+    </macro_item>
+  </macros>
+  <icons>
+    <icon guid="c6dc0706-0134-50df-a0d2-f66927492572">
+      <light>&lt;svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"&gt;&lt;rect x="5" y="3" width="14" height="26" rx="3" fill="#f7f8fa" stroke="#243040" stroke-width="2"/&gt;&lt;rect x="8.5" y="8" width="7" height="14" rx="1.3" fill="none" stroke="#243040" stroke-width="1.5"/&gt;&lt;path d="M23 10a7 7 0 0 1 5 7v4m-3-3 3 3 3-3" fill="none" stroke="#147f7a" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;</light>
+      <dark>&lt;svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 32 32"&gt;&lt;rect x="5" y="3" width="14" height="26" rx="3" fill="#293543" stroke="#eef2f7" stroke-width="2"/&gt;&lt;rect x="8.5" y="8" width="7" height="14" rx="1.3" fill="none" stroke="#eef2f7" stroke-width="1.5"/&gt;&lt;path d="M23 10a7 7 0 0 1 5 7v4m-3-3 3 3 3-3" fill="none" stroke="#6ad4c9" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/&gt;&lt;/svg&gt;</dark>
+    </icon>
+  </icons>
+  <bitmaps>
+    <small_bitmap item_width="16" item_height="16" />
+    <normal_bitmap item_width="24" item_height="24" />
+    <large_bitmap item_width="32" item_height="32" />
+  </bitmaps>
+  <scripts />
+</RhinoUI>

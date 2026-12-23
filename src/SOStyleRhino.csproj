@@ -1,0 +1,22 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <AssemblyName>so-style-rhino</AssemblyName>
+    <Title>SO-STYLE Panel Controls</Title>
+    <Description>Switch, recolor, rotate and extend SO-STYLE panel blocks in Rhino.</Description>
+    <Company>ZionW</Company>
+    <Version>1.0.0</Version>
+    <IncludeSourceRevisionInInformationalVersion>false</IncludeSourceRevisionInInformationalVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <NuGetAudit>false</NuGetAudit>
+    <RhinoSystem Condition="'$(RhinoSystem)' == '' and '$(OS)' != 'Windows_NT'">/Applications/Rhino 9.app/Contents/Frameworks/RhCore.framework/Versions/A/Resources</RhinoSystem>
+    <RhinoSystem Condition="'$(RhinoSystem)' == ''">$(ProgramFiles)/Rhino 9/System</RhinoSystem>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="RhinoCommon">
+      <HintPath>$(RhinoSystem)/RhinoCommon.dll</HintPath>
+      <Private>false</Private>
+    </Reference>
+  </ItemGroup>
+</Project>
